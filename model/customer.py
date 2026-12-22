@@ -1,22 +1,21 @@
-from pydantic import BaseModel
-from typing import List
-from model.address import Address
-from model.contact_details import ContactDetails
-from model.marketing_agreement import MarketingAgreement
-from model.products import Product
-from model.activity import Activity
+"""Customer model definition."""
+from pydantic import BaseModel, Field
+from typing import List, Annotated, Literal, Optional
+from .address import Address
+from .contact_details import ContactDetails
+from .marketing_agreement import MarketingAgreement
+from .products import Product
+from .activity import Activity
 
 
 class Customer(BaseModel):
-    customer_id: int
-    age: int
-    sex: str
-    address: Address
-    marketing_agreement: MarketingAgreement
-    contact_details: ContactDetails
-    products: List[Product]
-    activity: Activity
-
-json_data = Customer.model_json_schema()
-print(json_data)
+    """Customer data model."""
+    customer_id: Annotated[int, Field(ge=1)] = Field(alias="id", description="Customer ID")
+    age: Annotated[int, Field(ge=1, le=150)] = Field(alias="age", description="Customer age")
+    sex: Literal["male", "female"] = Field(alias="sex", description="Customer biological sex")
+    address: Address = Field(alias="address", description="Customer address")
+    marketing_agreement: MarketingAgreement = Field(alias="marketing_agreement", description="Customer marketing agreement flags")
+    contact_details: ContactDetails = Field(alias="contact_details", description="Customer contact details")
+    products: List[Product] = Field(alias="products", description="Customer products")
+    activities: List[Activity] = Field(alias="activities", description="Customer activities eg. send application, logins, complaints")
 
