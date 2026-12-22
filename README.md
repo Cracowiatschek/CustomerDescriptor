@@ -2,7 +2,7 @@
 
 ## Overview
 
-CustomerDescriptor is a data modeling project that defines customer-related entities using Pydantic for data validation and type safety. The models are organized in the `model/` directory and cover various aspects of customer data including personal information, addresses, contact details, marketing agreements, products, cards, transactions, and activities.
+CustomerDescriptor will be a tool to describing marketing audience by demography, behavior etc.
 
 ## Data Model
 
@@ -113,6 +113,18 @@ class Activity:
     applications: Optional[int]
 ```
 
+### Analytics
+
+Model analytics and scoring information:
+
+```python
+class Analytics:
+    model_name: str
+    score: Decimal
+    model_goal: str
+    scoring_date: datetime
+```
+
 ## Model Relationships
 
 ```mermaid
@@ -216,6 +228,7 @@ from model.products import Product
 from model.cards import Card
 from model.transactions import Transaction
 from model.activity import Activity
+from model.analytics import Analytics
 
 # Create customer instances
 customer = Customer(
